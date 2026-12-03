@@ -1,342 +1,642 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAM-10000 · Call for Collaboration</title>
+<meta name="description" content="RAM-10000 is a call for hospitals and research groups to contribute hand radiographs to a multi-center, multi-country dataset of about 10,000 images for rheumatoid arthritis AI. Four contribution levels, authorship for contributors.">
+<meta property="og:title" content="RAM-10000 · Call for Collaboration">
+<meta property="og:description" content="Help collect about 10,000 hand radiographs from many centers and countries for rheumatoid arthritis AI. Four contribution levels, authorship for contributors.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a101c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a101c'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%2386b6ef'%3E10K%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #0a101c;
+  --ink-2: #121b2d;
+  --ink-line: #26324a;
+  --on-ink: #eef2f8;
+  --on-ink-muted: #a9b5c9;
+  --paper: #fbfbf8;
+  --surface: #ffffff;
+  --tint: #f1f4f8;
+  --text: #131722;
+  --muted: #555a6b;
+  --line: #e2e4e1;
+  --accent: #256abf;
+  --accent-strong: #104281;
+  --accent-soft: #e8f1fd;
+  --sky: #86b6ef;
+  --level-a: #104281;
+  --level-b: #256abf;
+  --level-c: #5598e7;
+  --level-d: #86b6ef;
+  --jsn: #2a78d6;
+  --be: #1baf7a;
+  --mask: #ff5a4f;
+  --radius: 14px;
+  --wrap: 1120px;
+  --gutter: 24px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 17px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; font-size: 0.8rem; color: #8b93a3; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-strong); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.4rem); }
+h3 { font-size: 1.15rem; letter-spacing: -0.005em; }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+section { padding: clamp(56px, 8vw, 104px) 0; scroll-margin-top: 56px; }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 14px;
+}
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 62ch; margin-top: 16px; }
+.head { margin-bottom: clamp(28px, 4vw, 48px); }
 
-  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* ---------- top bar ---------- */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--ink); border-bottom: 1px solid var(--ink-line); }
+.bar .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+.brand { color: var(--on-ink); font-weight: 800; letter-spacing: -0.01em; text-decoration: none; font-size: 1.05rem; white-space: nowrap; }
+.brand span { color: var(--sky); }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { color: var(--on-ink-muted); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
+.nav a:hover { color: var(--on-ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; font-size: 1rem;
+}
+.btn:hover { background: var(--accent-strong); color: #fff; }
+.btn.small { min-height: 36px; padding: 0 16px; font-size: 0.9rem; }
+.btn.ghost { background: transparent; border-color: var(--ink-line); color: var(--on-ink); }
+.btn.ghost:hover { background: var(--ink-2); border-color: var(--on-ink-muted); }
+.btn.light { background: #fff; color: var(--ink); }
+.btn.light:hover { background: var(--accent-soft); color: var(--ink); }
 
-  
-  <title>RAM-10000</title>
-  
+/* ---------- hero ---------- */
+.hero { background: var(--ink); color: var(--on-ink); padding: clamp(40px, 6vw, 84px) 0 clamp(48px, 7vw, 96px); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero .eyebrow { color: var(--sky); }
+.hero h1 { font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.hero h1 em { font-style: normal; color: var(--sky); }
+.hero .lead { color: var(--on-ink-muted); font-size: clamp(1.05rem, 1rem + 0.35vw, 1.22rem); max-width: 56ch; margin-top: 22px; }
+.hero .lead strong { color: var(--on-ink); font-weight: 650; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700">
-  
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="/assets/css/all.css">
-  <link rel="stylesheet" href="/assets/css/academicons.css"/>
+.scale { margin-top: clamp(34px, 5vw, 52px); padding-top: 24px; border-top: 1px solid var(--ink-line); display: grid; gap: 14px; max-width: 620px; }
+.scale-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-ink-muted); }
+.scale-row { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 4px 16px; align-items: center; }
+.scale-name { font-weight: 700; font-size: 0.98rem; }
+.scale-name small { display: block; font-weight: 500; font-size: 0.8rem; color: var(--on-ink-muted); }
+.scale-meter { display: grid; gap: 5px; }
+.scale-track { height: 10px; }
+.scale-bar { height: 100%; min-width: 6px; border-radius: 4px; background: var(--sky); }
+.scale-bar.target { background: repeating-linear-gradient(135deg, rgba(134,182,239,.34) 0 6px, rgba(134,182,239,.14) 6px 12px); outline: 1.5px dashed var(--sky); outline-offset: -1.5px; }
+.scale-val { font-size: 0.86rem; color: var(--on-ink-muted); }
+.scale-val b { color: var(--on-ink); font-weight: 700; font-size: 1rem; }
 
-  <!-- Google Analytics -->
-  
+.hero-art { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.hero-art figure { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--ink-line); background: #000; }
+.hero-art figure:nth-child(2) { margin-top: 44px; }
+.hero-art img { width: 100%; aspect-ratio: 3 / 5; object-fit: cover; object-position: 50% 30%; }
+.hero-art figcaption {
+  position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(10,16,28,.78); color: var(--on-ink); font-size: 0.76rem; font-weight: 600;
+}
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var featuredView = document.getElementById('portfolio-featured');
-      var topicView    = document.getElementById('portfolio-by-topic');
+/* ---------- background: the two datasets ---------- */
+.papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.paper { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.paper-fig { background: #fff; border-bottom: 1px solid var(--line); aspect-ratio: 1400 / 589; display: grid; place-items: center; }
+.paper-fig.dark { background: #0d0d0d; }
+.paper-fig img { width: 100%; height: 100%; object-fit: contain; }
+.paper-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.venue { align-self: flex-start; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent-strong); background: var(--accent-soft); border-radius: 14px; padding: 4px 12px; }
+.venue .nw { white-space: nowrap; }
+.paper h3 { font-size: 1.5rem; }
+.paper .sub { color: var(--muted); font-size: 0.98rem; margin-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-block: 1px solid var(--line); }
+.stat b { display: block; font-size: 1.55rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
+.stat span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+.paper p { font-size: 0.98rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; padding-top: 4px; font-weight: 650; font-size: 0.95rem; }
+.links a { text-decoration: none; }
+.links a::after { content: " ↗"; font-weight: 400; }
+.links a:hover { text-decoration: underline; }
 
-      document.querySelectorAll('.portfolio-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var view = this.getAttribute('data-view');
+/* ---------- why ---------- */
+.tinted { background: var(--tint); }
+.reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.reason { border-top: 3px solid var(--accent); padding-top: 18px; }
+.reason h3 { margin-bottom: 10px; }
+.reason p { color: var(--muted); font-size: 1rem; }
+.reason p b { color: var(--text); font-weight: 650; }
 
-          document.querySelectorAll('.portfolio-tab').forEach(function (t) {
-            t.classList.remove('active');
-          });
-          this.classList.add('active');
+/* ---------- tasks ---------- */
+.tasks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.task figure { border-radius: var(--radius); overflow: hidden; background: #000; }
+.task img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: 50% 28%; }
+.task h3 { margin-top: 14px; display: flex; align-items: center; gap: 9px; }
+.task h3 i { flex: none; width: 11px; height: 11px; border-radius: 3px; }
+.task p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+.note { margin-top: 26px; font-size: 0.86rem; color: var(--muted); }
 
-          if (view === 'featured') {
-            if (featuredView) featuredView.style.display = '';
-            if (topicView)    topicView.style.display    = 'none';
-          } else if (view === 'topic') {
-            if (featuredView) featuredView.style.display = 'none';
-            if (topicView)    topicView.style.display    = '';
-          }
-        });
-      });
+/* ---------- levels ---------- */
+.levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 18px; }
+.level { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; grid-row: span 3; grid-template-rows: auto auto auto; gap: 12px; align-content: start; }
+@supports (grid-template-rows: subgrid) { .level { grid-template-rows: subgrid; } }
+.level-top { display: flex; align-items: center; gap: 14px; }
+.badge { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; color: #fff; }
+.level-a .badge { background: var(--level-a); }
+.level-b .badge { background: var(--level-b); }
+.level-c .badge { background: var(--level-c); color: var(--ink); }
+.level-d .badge { background: var(--level-d); color: var(--ink); }
+.level-top small { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.level h3 { font-size: 1.2rem; }
+.level dl { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); }
+.level dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+.level dt { color: var(--muted); }
+.level dd { font-weight: 600; }
+.level dd.none { font-weight: 400; color: var(--muted); }
+.all-levels { margin-top: 22px; padding: 16px 20px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent-strong); font-size: 0.98rem; }
+.all-levels b { font-weight: 700; }
 
-    document.querySelectorAll('.topic-more-link').forEach(function (el) {
-        el.addEventListener('click', function () {
-          // 找到所属的 topic-block
-          var block = this.closest('.topic-block');
-          if (!block) return;
+/* ---------- authorship ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.factors { display: grid; gap: 16px; counter-reset: f; list-style: none; padding: 0; }
+.factors li { counter-increment: f; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.factors li::before { content: counter(f); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); font-weight: 800; font-size: 1.1rem; }
+.factors p { color: var(--muted); font-size: 0.97rem; margin-top: 4px; }
 
-          var moreDiv = block.querySelector('.topic-more');
-          if (!moreDiv) return;
+/* ---------- contribution contents ---------- */
+.contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
+.content { padding: 22px 0; border-top: 1px solid var(--line); }
+.content h3 { margin-bottom: 8px; }
+.content p { color: var(--muted); font-size: 0.98rem; }
 
-          var isHidden = (moreDiv.style.display === 'none' || moreDiv.style.display === '');
-          if (isHidden) {
-            moreDiv.style.display = 'block';
-            this.textContent = 'Less';
-          } else {
-            moreDiv.style.display = 'none';
-            this.textContent = 'More';
-          }
-        });
-      });
-    });
-    </script>
+/* ---------- join ---------- */
+.join { background: var(--ink); color: var(--on-ink); }
+.join .eyebrow { color: var(--sky); }
+.join .lead { color: var(--on-ink-muted); }
+.join-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 0; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; padding: 20px 0; border-top: 1px solid var(--ink-line); }
+.steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--sky); color: var(--sky); font-weight: 800; }
+.steps p { color: var(--on-ink-muted); font-size: 0.97rem; margin-top: 4px; }
+.contact { background: var(--ink-2); border: 1px solid var(--ink-line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); display: grid; gap: 18px; }
+.contact h3 { font-size: 1.3rem; }
+.contact p { color: var(--on-ink-muted); font-size: 0.97rem; }
+.contact code { white-space: nowrap; font: inherit; font-weight: 650; color: var(--on-ink); background: rgba(134,182,239,.14); padding: 1px 7px; border-radius: 6px; }
+.people { display: grid; gap: 12px; }
+.person { display: grid; gap: 2px; padding-top: 12px; border-top: 1px solid var(--ink-line); }
+.person b { font-weight: 700; }
+.person span { color: var(--on-ink-muted); font-size: 0.9rem; }
+.person a, .person .mail { color: var(--sky); font-size: 0.97rem; overflow-wrap: anywhere; }
+.neurips { border-top: 1px solid var(--ink-line); padding-top: 16px; }
 
+/* ---------- more work + footer ---------- */
+.pubs { list-style: none; padding: 0; display: grid; gap: 0; }
+.pubs li { padding: 18px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.pubs b { font-weight: 650; }
+.pubs span { color: var(--muted); font-size: 0.93rem; }
+.pubs .links { margin-top: 4px; font-size: 0.9rem; padding-top: 0; }
+.team { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.96rem; }
+.team b { color: var(--text); }
+footer { background: var(--ink); color: var(--on-ink-muted); padding: 32px 0; font-size: 0.86rem; }
+footer .wrap { display: grid; gap: 8px; }
+footer a { color: var(--on-ink); }
 
-
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .nav { display: none; }
+  .bar .btn { margin-left: auto; }
+  .tasks, .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reasons { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 860px) {
+  .hero-grid, .papers, .split, .join-grid, .contents { grid-template-columns: 1fr; }
+  .hero-art { max-width: 460px; }
+}
+@media (max-width: 560px) {
+  :root { --gutter: 16px; }
+  body { font-size: 16px; }
+  .levels { grid-template-columns: 1fr; }
+  .tasks { gap: 14px; }
+  .task p { font-size: 0.9rem; }
+  .scale-row { grid-template-columns: 1fr; }
+  .cta .btn { flex: 1 1 100%; }
+  .stats { gap: 8px; }
+  .stat b { font-size: 1.3rem; }
+  .paper-body, .level { padding: 18px; }
+  .venue { font-size: 0.74rem; letter-spacing: 0.01em; }
+  .hero-art figure:nth-child(2) { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
+<body>
 
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">RAM<span>‑10000</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#background">Background</a>
+      <a href="#why">Why</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#levels">Levels</a>
+      <a href="#authorship">Authorship</a>
+      <a href="#join">How to join</a>
+    </nav>
+    <a class="btn small" href="#join" data-mailto>Contact us</a>
+  </div>
+</header>
 
-  <body>
-    
-    <main>
-      <style>
-    :root{
-      --bg:#ffffff;          /* page background */
-      --panel:#ffffff;       /* card background */
-      --text:#0f172a;        /* main text */
-      --muted:#475569;       /* secondary text */
-      --accent:#6ee7ff;      /* key brand color */
-      --accent-2:#7c6cff;    /* secondary brand color */
-      --ok:#35d399;          /* success */
-      --warn:#f1b44c;        /* warning */
-      --danger:#ff6b6b;      /* danger */
-      --border:rgba(2,6,23,.12);
-      --radius:18px;
-      --shadow:0 10px 30px rgba(2,6,23,.08), inset 0 1px 0 rgba(255,255,255,.6);
-      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
-    }
-    *{box-sizing:border-box}
-    html,body{background:var(--bg);color:var(--text);font-family:var(--font);margin:0}
-    a{color:var(--accent);text-decoration:none}
-    a:hover{text-decoration:underline}
-    header{position:sticky;top:0;backdrop-filter:blur(10px);background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.6));border-bottom:1px solid var(--border);z-index:50}
-    nav{display:flex;align-items:center;justify-content:space-between}
-    .hero{padding:72px 0 48px}
-    .hero h1{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0 0 14px}
-    .hero p{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:900px}
-    .tag{display:inline-block;font-size:12px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);background:#eef2ff}
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-    .card{grid-column:span 4;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-    .card h3{margin:0 0 8px;font-size:18px}
-    .card p{margin:0;color:var(--muted)}
-    .wide{grid-column:1/-1}
-    .half{grid-column:span 6}
-    .section{padding:24px 0 8px}
-    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .kpis .k{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
-    .k .v{font-size:22px;font-weight:800}
-    .k .l{font-size:12px;color:var(--muted)}
-    ul.clean{list-style:none;padding:0;margin:0}
-    ul.clean li{padding:10px 0;border-bottom:1px dashed var(--border)}
-    ul.clean li:last-child{border-bottom:0}
-    details{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;border:1px solid var(--border);border-radius:12px;padding:14px}
-    summary{cursor:pointer;font-weight:700}
-    /* Headings and accessibility */
-    .section h2{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
-    .hero .btn{min-height:44px}
-    .muted{color:var(--muted)}
-    footer{padding:40px 0;color:var(--muted)}
-    .accent{background:linear-gradient(135deg,rgba(110,231,255,.08),rgba(124,108,255,.08));border:1px solid var(--border)}
-    /* Responsive */
-    @media (max-width:980px){
-      .card{grid-column:span 6}
-      .half{grid-column:span 12}
-      .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-    @media (max-width:640px){
-      .card{grid-column:span 12}
-      nav .menu{display:none}
-    }
-      /* Video embed */
-    .video{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#000}
-    .video iframe{position:absolute;inset:0;width:100%;height:100%}
-    /* Publications */
-    .pub-list{list-style:none;padding:0;margin:0}
-    .pub-item{padding:14px;border:1px solid var(--border);border-radius:14px;background:#f8fafc;margin-bottom:12px;margin-bottom:12px}
-    .pub-meta{color:var(--muted);font-size:13px}
-    .pub-actions a{margin-right:10px}
-  </style>
+<main id="top">
 
-  <div class="content">
-    <section class="hero">
-      <span class="tag">Open Call · Academic + Clinical + Industry</span>
-      <h1>Join the <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">RAM‑10000</span> Collaboration</h1>
-      <p>
-        We are building a multi-institutional effort to advance <strong>medical imaging AI in rheumatoid arthritis</strong>.
-        Partners can contribute data, methods, and clinical expertise to accelerate an open-source dataset, trustworthy models, and real‑world impact.
-        Co‑authorship and joint funding proposals are welcome.
-      </p>
-      <div class="portfolio-links">
-        <a href="#contact"><button type="button" class="btn btn-primary">Become a Partner</button></a>
+<!-- =================== HERO =================== -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">RAM‑10000 · Call for collaboration</p>
+      <h1>Help us collect <em>10,000 hand radiographs</em> for rheumatoid arthritis&nbsp;AI</h1>
+      <p class="lead">RAM‑10000 will be a <strong>multi-center, multi-country</strong> collection of about 10,000 hand radiographs: the data basis of a foundation model for rheumatoid arthritis (RA) imaging. We are looking for hospitals and research groups to contribute radiographs, <strong>with or without annotations</strong>. Contributors become co-authors.</p>
+      <div class="cta">
+        <a class="btn light" href="#join" data-mailto>Become a partner</a>
+        <a class="btn ghost" href="#levels">See the four contribution levels</a>
       </div>
-    </section>
 
-    <section id="video" class="section portfolio-section">
-      <div class="grid">
-        <div class="card wide">
-          <h3>Introduction Video</h3>
-          <div class="video">
-            <iframe loading="lazy" src="https://www.youtube.com/embed/P0kUn6D1LXI" title="RAM‑10000 — Call for Collaboration" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="scale" role="group" aria-label="Size of the RAM datasets">
+        <div class="scale-title">From 1,000 to 10,000 radiographs</div>
+        <div class="scale-row">
+          <div class="scale-name">RAM‑W600<small>NeurIPS 2025</small></div>
+          <div class="scale-meter">
+            <div class="scale-track"><div class="scale-bar" style="width:10.48%"></div></div>
+            <div class="scale-val"><b>1,048</b> wrist radiographs · 6 centers</div>
           </div>
-          <p style="color:var(--muted);font-size:13px;margin-top:8px">If YouTube is blocked, <a href="https://www.youtube.com/watch?v=P0kUn6D1LXI" rel="noopener">open on YouTube</a>.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="grid">
-        <div class="card wide accent">
-          <h2>About the Collaboration</h2>
-          <p>
-            RAM‑10000 is an open, multi‑institution effort to advance clinically useful AI for rheumatoid arthritis and related
-            medical imaging tasks (detection, segmentation, diagnostics, report generation, VQA) in radiographs.
-          </p>
-          <p style="margin-top:10px">
-            Our near‑term goal is a standardized corpus of <strong>10k+ cases</strong> to enable robust cross‑center evaluation while
-            respecting patient privacy and institutional policies.
-          </p>
-
-          <p class="muted" style="margin-top:12px">We welcome de‑identified clinical data contributions.</p>
-
-          <div class="grid" style="margin-top:16px">
-            <div class="card half">
-              <h3 style="margin-top:0">You’ll gain</h3>
-              <ul class="clean">
-                <li>Shared authorship on papers, benchmarks, and releases.</li>
-                <li>Reproducible codebases and MLOps templates for rapid experimentation.</li>
-                <li>Access to baselines, evaluation servers, and cross‑site validation.</li>
-              </ul>
-            </div>
-            <div class="card half">
-              <h3 style="margin-top:0">You’ll commit</h3>
-              <ul class="clean">
-                <li>Share de‑identified clinical data to help build the multi‑region, multi‑center RA dataset.</li>
-                <li>Open and responsible research practices.</li>
-                <li>Follow collaboration agreement, DUA/IRB, and attribution policies.</li>
-              </ul>
-            </div>
+        <div class="scale-row">
+          <div class="scale-name">RAM‑H1200<small>NeurIPS 2026</small></div>
+          <div class="scale-meter">
+            <div class="scale-track"><div class="scale-bar" style="width:12%"></div></div>
+            <div class="scale-val"><b>1,200</b> hand radiographs · 6 centers · 1 country</div>
           </div>
-
-          <h4 id="authorship" style="margin:36px 0 8px 0">Authorship</h4>
-          <p>
-            Collaborators will retain authorship positions on all publications in peer-reviewed journals that will result from this project.
-            The project leads will retain first and second authorship positions for the main articles that will result from this project. Core team members will then be listed according to their contributions.
-            All collaborators will then be listed in alphabetical order according to their surname.
-          </p>
         </div>
-      </div>
-    </section>
-
-
-    <section class="section">
-      <div class="kpis">
-        <div class="k"><div class="v">10k+</div><div class="l">Targeted curated cases</div></div>
-        <div class="k"><div class="v">8+</div><div class="l">Partner sites (growing)</div></div>
-        <div class="k"><div class="v">IRB/DUA</div><div class="l">Compliance by design</div></div>
-        <div class="k"><div class="v">Open</div><div class="l">Baselines & pipelines</div></div>
-      </div>
-    </section>
-    <section id="database" class="section">
-      <h2>RA Multi‑Region, Multi‑Center Dataset</h2>
-      <div class="grid">
-        <div class="card wide accent">
-          <h3>Why this dataset?</h3>
-          <ul class="clean">
-            <li>RA currently lacks large, openly accessible datasets spanning diverse centers and devices.</li>
-            <li>There is no widely adopted, unified evaluation platform, fragmented metrics hinder fair comparison and progress.</li>
-            <li>A curated, multi‑center resource will accelerate method development, external validation, and clinical translation.</li>
-          </ul>
-        </div>
-        <div class="card wide">
-          <h3 style="margin-top:0">Focus Areas</h3>
-          <div class="grid">
-            <div class="card">
-              <h3>Rheumatoid Arthritis Imaging</h3>
-              <p>JSW/JSN quantification, bone erosion scoring, and prognosis from multi‑site hand/wrist radiographs and MRI.</p>
-            </div>
-            <div class="card">
-              <h3>Multimodal & VLMs</h3>
-              <p>Vision‑language models for image–report learning, retrieval‑augmented VQA, and report generation.</p>
-            </div>
-            <div class="card">
-              <h3>Fairness & Robustness</h3>
-              <p>Cross‑center generalization, bias checks, uncertainty quantification, and external validation protocols.</p>
-            </div>
-            <div class="card">
-              <h3>Evaluation & Benchmarks</h3>
-              <p>Transparent leaderboards with clinically meaningful metrics and human‑in‑the‑loop audits.</p>
-            </div>
-            <div class="card">
-              <h3>Open Tooling</h3>
-              <p>De‑ID, DICOM tooling, labeling UIs, and privacy‑preserving analytics (federated / DP options).</p>
-            </div>
-            <div class="card">
-              <h3>Education</h3>
-              <p>Seminars, shared reading groups, and student exchanges across institutions.</p>
-            </div>
+        <div class="scale-row">
+          <div class="scale-name">RAM‑10000<small>This call</small></div>
+          <div class="scale-meter">
+            <div class="scale-track"><div class="scale-bar target" style="width:100%"></div></div>
+            <div class="scale-val"><b>≈ 10,000</b> hand radiographs · many centers · many countries <span>(target)</span></div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section id="publications" class="section">
-      <h2 style="margin:0 0 12px">Selected Publications</h2>
-      <div class="grid">
-        <div class="card wide">
-          <ul class="pub-list">
-            <li class="pub-item">
-              <div><strong>RAM-W600: A Multi-Task Wrist Dataset and Benchmark for Rheumatoid Arthritis</strong></div>
-              <div class="pub-meta">S. Yang, H. Wang, Y. Fu, Y. Tian, T. Kamishima, M. Ikebe, Y. Ou, M. Okutomi. <em>NeurIPS 2025</em>.</div>
-              <div class="portfolio-links">
-                <a href="https://arxiv.org/pdf/2507.05193" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">arXiv</button></a>
-                <a href="https://huggingface.co/datasets/TokyoTechMagicYang/RAM-W600" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">Dataset</button></a>
-                <a href="https://github.com/YSongxiao/RAM-W600" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">Benchmark</button></a>
-              </div>
-            </li>
-            <li class="pub-item">
-              <div><strong>Layer Separation: Adjustable Joint Space Width Images Synthesis in Conventional Radiography</strong></div>
-              <div class="pub-meta">H. Wang, Y. Ou, P. Ambalathankandy, G. Ota, P. Dai, M. Ikebe, K. Suzuki, T. Kamishima. <em>ACM Multimedia 2025</em>.</div>
-              <div class="portfolio-links">
-                <a href="https://dl.acm.org/doi/10.1145/3746027.3755407" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">Paper</button></a>
-                <a href="https://arxiv.org/pdf/2502.01972" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">arXiv</button></a>
-                <a href="https://github.com/pokeblow/LSN" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">Code</button></a>
-              </div>
-            </li>
-            <li class="pub-item">
-              <div><strong>BLS-GAN: A Deep Layer Separation Framework for Eliminating Bone Overlap in Conventional Radiographs</strong></div>
-              <div class="pub-meta">H. Wang, Y. Ou, P. Ambalathankandy, G. Ota, P. Dai, M. Ikebe, K. Suzuki, T. Kamishima. <em>AAAI 2025</em>.</div>
-              <div class="portfolio-links">
-                <a href="https://ojs.aaai.org/index.php/AAAI/article/view/32826" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">Paper</button></a>
-                <a href="https://arxiv.org/pdf/2409.07304" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">arXiv</button></a>
-                <a href="https://github.com/pokeblow/BLS-GAN" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">Code</button></a>
-              </div>
-            </li>
-            <li class="pub-item">
-              <div><strong>A Sub-Pixel Accurate Quantification of Joint Space Narrowing Progression in Rheumatoid Arthritis</strong></div>
-              <div class="pub-meta">Y. Ou, P. Ambalathankandy, R. Furuya, S. Kawada, T. Zeng, Y. An, T. Kamishima, K. Tamura, M. Ikebe. <em>IEEE JBHI</em>.</div>
-              <div class="portfolio-links">
-                <a href="https://doi.org/10.1109/JBHI.2022.3217685" target="_blank"><button type="button" class="btn btn-outline-dark btn-primary btn-sm">Paper</button></a>
-              </div>
-            </li>
-          </ul>
+    <div class="hero-art">
+      <figure>
+        <img src="../assets/img/RAM10K/hand_cr.jpg" width="640" height="1071" alt="A conventional radiograph of a right hand from the RAM-H1200 dataset.">
+        <figcaption>Radiograph</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/RAM10K/task_bone_seg.jpg" width="640" height="1071" alt="The same radiograph with every hand bone outlined and filled in its own colour.">
+        <figcaption>Annotated</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- =================== BACKGROUND =================== -->
+<section id="background">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Background</p>
+      <h2>RAM‑10000 builds on two public, peer-reviewed datasets</h2>
+      <p class="lead">Our group has released two open datasets for RA radiograph analysis, both at NeurIPS. RAM‑10000 is the next step: the same kind of data, about ten times larger, from many more places.</p>
+    </div>
+    <div class="papers">
+      <article class="paper">
+        <div class="paper-fig dark">
+          <img src="../assets/img/RAM10K/paper_ramw600_overview.jpg" width="1400" height="589" loading="lazy" alt="Overview figure of the RAM-W600 paper: a wrist radiograph with colour-coded carpal bone masks and joint regions scored for bone erosion.">
         </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="grid">
-        <div class="card wide">
-          <h3>How to Join</h3>
-          <p>
-            If you are interested in collaborating, or have any questions, please email Dr. Yafei Ou. Please add “RAM-10000 Collaboration” as a subject line.
-          </p>
-          <div class="portfolio-links">
-            <a href="mailto:oygrallen@gmail.com?subject=RAM-10000%20Collaboration"><button type="button" class="btn btn-primary">Email: Yafei Ou (oygrallen@gmail.com)</button></a>
+        <div class="paper-body">
+          <span class="venue">NeurIPS 2025 · <span class="nw">Datasets &amp; Benchmarks Track</span></span>
+          <div>
+            <h3>RAM‑W600</h3>
+            <p class="sub">A multi-task wrist dataset and benchmark for rheumatoid arthritis</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>1,048</b><span>wrist radiographs</span></div>
+            <div class="stat"><b>388</b><span>patients</span></div>
+            <div class="stat"><b>6</b><span>medical centers</span></div>
+          </div>
+          <p>The first public resource for wrist bone instance segmentation: pixel-level bone masks for 618 radiographs and Sharp/van der Heijde (SvdH) bone erosion scores for 800.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2507.05193">Paper</a>
+            <a href="https://huggingface.co/datasets/TokyoTechMagicYang/RAM-W600">Dataset</a>
+            <a href="https://github.com/YSongxiao/RAM-W600">Code</a>
           </div>
         </div>
+      </article>
 
+      <article class="paper">
+        <div class="paper-fig">
+          <img src="../assets/img/RAM10K/paper_ramh1200_overview.jpg" width="1400" height="485" loading="lazy" alt="Overview figure of the RAM-H1200 paper: a hand radiograph with bone outlines and joint scores, next to panels for the segmentation tasks and the scoring tasks.">
+        </div>
+        <div class="paper-body">
+          <span class="venue">NeurIPS 2026 · <span class="nw">Evaluations &amp; Datasets Track</span></span>
+          <div>
+            <h3>RAM‑H1200</h3>
+            <p class="sub">A unified evaluation and dataset on hand radiographs for rheumatoid arthritis</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>1,200</b><span>hand radiographs</span></div>
+            <div class="stat"><b>6</b><span>medical centers</span></div>
+            <div class="stat"><b>31</b><span>SvdH joint scores per hand</span></div>
+          </div>
+          <p>One benchmark for the whole hand: instance masks for 30 bone structures, pixel-level bone erosion masks, and joint-level SvdH scores for bone erosion and joint space narrowing, all on the same radiographs.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2605.05616">Paper</a>
+            <a href="https://huggingface.co/datasets/TokyoTechMagicYang/RAM-H1200-v1">Dataset</a>
+            <a href="https://github.com/YSongxiao/RAM-H1200">Code</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== WHY =================== -->
+<section id="why" class="tinted">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Why this call</p>
+      <h2>Why 10,000 radiographs, and why from many countries</h2>
+    </div>
+    <div class="reasons">
+      <div class="reason">
+        <h3>Today's data come from one region</h3>
+        <p>All 1,200 radiographs of RAM‑H1200 were collected at <b>six medical centers in the Sapporo region of Japan</b>. Radiographs differ between scanners, acquisition protocols and patient populations. A model has to learn from that variety, and be tested on it, before it can be trusted elsewhere.</p>
       </div>
-    </section>
-
-    </br>
-    <div class="clustrmaps">
-      <div class="clstr_globe">
-        <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=8hKmyh1cxWBh9LaS419_JpxyO947B3xxeQmax2tlePw"></script>
+      <div class="reason">
+        <h3>Bone erosion is still an open problem</h3>
+        <p>On the RAM‑H1200 benchmark, whole-hand bone segmentation already works well, while <b>bone erosion segmentation remains a major open challenge</b>. Progress needs more annotated erosions, and readings from more than one expert.</p>
+      </div>
+      <div class="reason">
+        <h3>A foundation model needs scale</h3>
+        <p>Pretraining can learn from radiographs without any labels; the four tasks are then learned from the labeled ones. That is why <b>every contribution level is useful</b>, including radiographs alone.</p>
       </div>
     </div>
   </div>
+</section>
 
-    </main>
+<!-- =================== TASKS =================== -->
+<section id="tasks">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Tasks</p>
+      <h2>Four annotation tasks on every hand</h2>
+      <p class="lead">RAM‑10000 uses the four tasks of RAM‑H1200. The examples below show one radiograph from the RAM‑H1200 test set with its released annotations.</p>
+    </div>
+    <div class="tasks">
+      <div class="task">
+        <figure><img src="../assets/img/RAM10K/task_bone_seg.jpg" width="640" height="1071" loading="lazy" alt="Hand radiograph with each bone filled in a separate colour, one hue per finger."></figure>
+        <h3>Bone segmentation</h3>
+        <p>An instance mask for every bone of the hand and wrist, including the distal radius and ulna.</p>
+      </div>
+      <div class="task">
+        <figure><img src="../assets/img/RAM10K/task_be_seg.jpg" width="640" height="1070" loading="lazy" alt="Close-up of the thumb and index finger with small red outlines marking bone erosions; an inset shows where the close-up lies on the hand."></figure>
+        <h3><i style="background:var(--mask)"></i>BE segmentation</h3>
+        <p>Pixel-level masks of bone erosion (BE) lesions, so that erosion can be measured and not only graded.</p>
+      </div>
+      <div class="task">
+        <figure><img src="../assets/img/RAM10K/task_jsn_score.jpg" width="640" height="1071" loading="lazy" alt="Hand radiograph with blue boxes on fifteen joints, each labelled with a joint space narrowing score from 0 to 3."></figure>
+        <h3><i style="background:var(--jsn)"></i>SvdH JSN score</h3>
+        <p>Joint space narrowing (JSN), graded <span style="white-space:nowrap">0–4</span> at 15 joints per hand with the Sharp/van der Heijde method.</p>
+      </div>
+      <div class="task">
+        <figure><img src="../assets/img/RAM10K/task_be_score.jpg" width="640" height="1071" loading="lazy" alt="Hand radiograph with green boxes on sixteen joints, each labelled with a bone erosion score from 0 to 2."></figure>
+        <h3><i style="background:var(--be)"></i>SvdH BE score</h3>
+        <p>Bone erosion, graded <span style="white-space:nowrap">0–5</span> at 16 joints per hand with the Sharp/van der Heijde method.</p>
+      </div>
+    </div>
+    <p class="note">SvdH: Sharp/van der Heijde scoring method. The number in each box is the score of that joint.</p>
+  </div>
+</section>
 
-    <footer>
-      <span>
-        &copy; <time datetime="2025-12-03 15:00:25 +0900">2025</time> Yafei Ou.
-      </span>
-    </footer>
-  </body>
+<!-- =================== LEVELS =================== -->
+<section id="levels" class="tinted">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Contribution levels</p>
+      <h2>Four ways to contribute</h2>
+      <p class="lead">Choose the level that matches what your site can provide. You do not need annotations to take part.</p>
+    </div>
+    <div class="levels">
+      <article class="level level-a">
+        <div class="level-top">
+          <div class="badge" aria-hidden="true">A</div>
+          <small>Level A</small>
+        </div>
+        <h3>Full annotation by two or more physicians</h3>
+        <dl>
+          <div><dt>Tasks</dt><dd>All four</dd></div>
+          <div><dt>Annotators</dt><dd>At least two physicians</dd></div>
+        </dl>
+      </article>
+      <article class="level level-b">
+        <div class="level-top">
+          <div class="badge" aria-hidden="true">B</div>
+          <small>Level B</small>
+        </div>
+        <h3>Full annotation by one reader</h3>
+        <dl>
+          <div><dt>Tasks</dt><dd>All four</dd></div>
+          <div><dt>Annotators</dt><dd>One</dd></div>
+        </dl>
+      </article>
+      <article class="level level-c">
+        <div class="level-top">
+          <div class="badge" aria-hidden="true">C</div>
+          <small>Level C</small>
+        </div>
+        <h3>Partial annotation</h3>
+        <dl>
+          <div><dt>Tasks</dt><dd>Some of the four</dd></div>
+          <div><dt>Annotators</dt><dd>One or more</dd></div>
+        </dl>
+      </article>
+      <article class="level level-d">
+        <div class="level-top">
+          <div class="badge" aria-hidden="true">D</div>
+          <small>Level D</small>
+        </div>
+        <h3>Radiographs only</h3>
+        <dl>
+          <div><dt>Tasks</dt><dd class="none">No annotations</dd></div>
+          <div><dt>Annotators</dt><dd class="none">Not needed</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="all-levels"><b>Every level includes</b> the radiographs themselves and their metadata, both de-identified.</p>
+  </div>
+</section>
+
+<!-- =================== AUTHORSHIP =================== -->
+<section id="authorship">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Authorship</p>
+      <h2>Author order follows what each partner contributes</h2>
+      <p class="lead">Partners who contribute data are authors. Their order in the author list is decided by two things, so that the credit matches the contribution.</p>
+    </div>
+    <ol class="factors">
+      <li>
+        <div>
+          <h3>Contribution level</h3>
+          <p>The level of the contributed data, from A to D.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Number of radiographs adopted</h3>
+          <p>How many of the contributed radiographs are actually used in the dataset, not how many were sent.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- =================== CONTENTS =================== -->
+<section id="data" class="tinted">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What a contribution contains</p>
+      <h2>Radiographs, metadata, and annotations if you have them</h2>
+    </div>
+    <div class="contents">
+      <div class="content">
+        <h3>Hand radiographs</h3>
+        <p>Conventional radiographs of the hand: left, right, or both. Different scanners, protocols and image contrast are welcome; that variety is what the dataset is for.</p>
+      </div>
+      <div class="content">
+        <h3>De-identified metadata</h3>
+        <p>For reference, RAM‑H1200 releases these fields for each radiograph: sex, age, RA status, center, pixel spacing, image size and hand side.</p>
+      </div>
+      <div class="content">
+        <h3>Annotations, by level</h3>
+        <p>For levels A to C, annotations for the tasks you cover: bone masks, bone erosion masks, SvdH JSN scores and SvdH BE scores, following the RAM‑H1200 definitions.</p>
+      </div>
+      <div class="content">
+        <h3>Privacy and ethics</h3>
+        <p>All data are shared in de-identified form, under your institution's ethics approval and a data-use agreement with the project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== JOIN =================== -->
+<section id="join" class="join">
+  <div class="wrap join-grid">
+    <div>
+      <p class="eyebrow">How to join</p>
+      <h2>Four steps from first email to authorship</h2>
+      <ol class="steps" style="margin-top:28px">
+        <li><div><h3>Write to us</h3><p>Tell us your institution and country, roughly how many hand radiographs you could share, and which level you expect to reach.</p></div></li>
+        <li><div><h3>Agree on the terms</h3><p>We settle the ethics approval, the data-use agreement and the contribution level together.</p></div></li>
+        <li><div><h3>Share the data</h3><p>You send the de-identified radiographs, the metadata and any annotations.</p></div></li>
+        <li><div><h3>Be credited</h3><p>Your site joins the author list, ordered by level and by the number of radiographs adopted.</p></div></li>
+      </ol>
+    </div>
+
+    <aside class="contact" aria-label="Contact">
+      <h3>Contact the organisers</h3>
+      <p>Please use the subject line <code>RAM-10000 Collaboration</code>. Questions before committing are welcome.</p>
+      <a class="btn light" href="#join" data-mailto>Email us</a>
+      <div class="people">
+        <div class="person">
+          <b>Songxiao Yang</b>
+          <span>Institute of Science Tokyo</span>
+          <span class="mail" data-user="yangsongxiao0616" data-domain="gmail.com">yangsongxiao0616 (at) gmail.com</span>
+        </div>
+        <div class="person">
+          <b>Yafei Ou</b>
+          <span>RIKEN</span>
+          <span class="mail" data-user="yafei.ou" data-domain="riken.jp">yafei.ou (at) riken.jp</span>
+        </div>
+      </div>
+      <p class="neurips"><b style="color:var(--on-ink)">At NeurIPS 2026?</b> Come and talk to us at the RAM‑H1200 poster in the Evaluations &amp; Datasets Track.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- =================== MORE WORK =================== -->
+<section id="team">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">More from the team</p>
+      <h2>Related work on RA radiographs</h2>
+    </div>
+    <ul class="pubs">
+      <li>
+        <b>Layer Separation: Adjustable Joint Space Width Images Synthesis in Conventional Radiography</b>
+        <span>H. Wang, Y. Ou, P. Ambalathankandy, G. Ota, P. Dai, M. Ikebe, K. Suzuki, T. Kamishima. ACM Multimedia 2025.</span>
+        <div class="links"><a href="https://dl.acm.org/doi/10.1145/3746027.3755407">Paper</a><a href="https://arxiv.org/abs/2502.01972">arXiv</a><a href="https://github.com/pokeblow/LSN">Code</a></div>
+      </li>
+      <li>
+        <b>BLS-GAN: A Deep Layer Separation Framework for Eliminating Bone Overlap in Conventional Radiographs</b>
+        <span>H. Wang, Y. Ou, P. Ambalathankandy, G. Ota, P. Dai, M. Ikebe, K. Suzuki, T. Kamishima. AAAI 2025.</span>
+        <div class="links"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/32826">Paper</a><a href="https://arxiv.org/abs/2409.07304">arXiv</a><a href="https://github.com/pokeblow/BLS-GAN">Code</a></div>
+      </li>
+      <li>
+        <b>A Sub-Pixel Accurate Quantification of Joint Space Narrowing Progression in Rheumatoid Arthritis</b>
+        <span>Y. Ou, P. Ambalathankandy, R. Furuya, S. Kawada, T. Zeng, Y. An, T. Kamishima, K. Tamura, M. Ikebe. IEEE Journal of Biomedical and Health Informatics.</span>
+        <div class="links"><a href="https://doi.org/10.1109/JBHI.2022.3217685">Paper</a></div>
+      </li>
+    </ul>
+    <p class="team"><b>The team behind RAM‑W600 and RAM‑H1200</b> works at the Institute of Science Tokyo, Hokkaido University, RIKEN and The University of Tokyo.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 RAM‑10000 project.</div>
+    <div>Radiographs and annotations shown on this page are from <a href="https://huggingface.co/datasets/TokyoTechMagicYang/RAM-H1200-v1">RAM‑H1200</a> (CC BY‑NC‑SA 4.0). The two overview figures are from the <a href="https://arxiv.org/abs/2507.05193">RAM‑W600</a> and <a href="https://arxiv.org/abs/2605.05616">RAM‑H1200</a> papers.</div>
+  </div>
+</footer>
+
+<script>
+// Email addresses are assembled here so that they are not present as plain text for scrapers.
+(function () {
+  var people = Array.prototype.slice.call(document.querySelectorAll('.mail[data-user]'));
+  var addrs = people.map(function (el) { return el.getAttribute('data-user') + '@' + el.getAttribute('data-domain'); });
+  if (!addrs.length) return;
+  var subject = 'RAM-10000 Collaboration';
+  var body = ['Institution and country:', 'Approximate number of hand radiographs:', 'Expected contribution level (A / B / C / D):', 'Tasks we could annotate:', ''].join('\n');
+  var q = '?subject=' + encodeURIComponent(subject);
+  people.forEach(function (el, i) {
+    var a = document.createElement('a');
+    a.className = 'mail';
+    a.href = 'mailto:' + addrs[i] + q;
+    a.textContent = addrs[i];
+    el.parentNode.replaceChild(a, el);
+  });
+  var all = 'mailto:' + addrs.join(',') + q + '&body=' + encodeURIComponent(body);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mailto]'), function (el) { el.href = all; });
+})();
+</script>
+</body>
 </html>
